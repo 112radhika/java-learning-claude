@@ -79,7 +79,7 @@ public class ForWhileDoWhile {
 				isPrime = false;
 				break;
 			}
-		}
+		} 
 		System.out.println(isPrime? "Prime number" : "Not a prime number");
 		
 		//Reverse a number using % and / in a loop (1234 gives 4321), 
