@@ -67,6 +67,20 @@ public class ForWhileDoWhile {
 			currentNumber = nextNumber;
 		}
 		
+		//Check whether a number is prime
+		System.out.println("\nEnter the number to check prime or not: ");
+		int primeCheck = sc.nextInt();
+		boolean isPrime = true;
+		if(primeCheck<=1) {
+			isPrime = false;
+		}
+		for(int i=2;i<=Math.sqrt(primeCheck);i++) {//for(int i=2;i<primeCheck;i++)
+			if(primeCheck%i == 0) {
+				isPrime = false;
+				break;
+			}
+		}
+		System.out.println(isPrime? "Prime number" : "Not a prime number");
 		
 		//Reverse a number using % and / in a loop (1234 gives 4321), 
 		//then check whether it is a palindrome number
