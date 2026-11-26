@@ -77,7 +77,7 @@ public class ForWhileDoWhile {
 		for(int i=2;i<=Math.sqrt(primeCheck);i++) {//for(int i=2;i<primeCheck;i++)
 			if(primeCheck%i == 0) {
 				isPrime = false;
-				break;
+				break; 
 			}
 		} 
 		System.out.println(isPrime? "Prime number" : "Not a prime number");
