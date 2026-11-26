@@ -181,6 +181,76 @@ public class ForWhileDoWhile {
 		for(i=1;i<=3;i++);{
 			System.out.println("Hi"); //output will be displayed only once as block of statement is not part of for loop
 		}*/
+		
+		//A number menu (do-while + switch) with options: 
+		//1. Check even/odd, 2. Check prime, 3. Factorial, 4. Exit. 
+		//Validate the inputs.
+		
+		int inputNumber,choice;
+		long factor;
+		boolean flag;
+		do {
+			System.out.println("\n1. Check even/odd, \n2. Check prime, \n3. Factorial, \n4. Exit.");
+			System.out.println("Enter the choice: ");
+			choice = sc.nextInt();
+			switch(choice) {
+			case 1: System.out.println("Enter the number to check even/odd");
+					inputNumber = sc.nextInt();
+					System.out.println(inputNumber%2==0? "Even number" : "Odd number");
+					break;
+			case 2: System.out.println("Enter the number to check prime");
+					inputNumber = sc.nextInt();	
+					flag = true;
+					if(inputNumber<=1) {
+						flag = false;
+					}
+					for(int i=2;i<=Math.sqrt(inputNumber);i++) {
+						if(inputNumber%i==0) {
+							flag = false;
+							break;
+						}
+					}
+					System.out.println(flag? "Prime" : "Not prime");
+					break;
+			case 3: System.out.println("Enter the number to check factorial");
+					inputNumber = sc.nextInt();
+					factor = 1;
+					if(inputNumber<0) {
+						System.out.println("Invalid entry");
+					}
+					else {
+						for(int i=1;i<=inputNumber;i++) {
+							factor*=i;
+						}
+						System.out.println("Factorial is: " +factor);
+					}
+					break;
+			case 4: System.out.println("Bye bye");
+					break;
+			default:System.out.println("Invalid entry");
+					break;
+			}
+		}while(choice!=4);
+		
+		//Grade calculator
+		System.out.println("Enter the marks: ");
+		int marks = sc.nextInt();
+		if(marks <0 || marks > 100) {
+			System.out.println("Invalid entry");
+		}
+		else if(marks >= 90) {
+			System.out.println("Grade A");
+		}
+		else if(marks >= 75) {
+			System.out.println("Grade B");
+		}
+		else if(marks >= 50) {
+			System.out.println("Grade C");
+		}
+		else {
+			System.out.println("Failed");
+		}
+		
 
 		sc.close();
 
