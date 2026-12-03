@@ -9,11 +9,11 @@ public class Methods {
 		 double price;
 		 greet("Radhika");
 		 greet("Kunji");   
-		 System.out.println(add(3,2));
+		 System.out.println(add(3,4));
 		 System.out.println(add(2.5,7.5));
 		 System.out.println(add(1,2,3));
-		 isEven(11);
-		 max(1,2,3);
+		 System.out.println(isEven(11)? "Even" : "Odd");	 
+		 System.out.println(max(1,2,3));
 		 do {
 				System.out.println("\n1. Check prime, \n2. Factorial, \n3. Exit.");
 				System.out.println("Enter the choice: ");
@@ -21,11 +21,16 @@ public class Methods {
 				switch(choice) {
 				case 1: System.out.println("Enter the number: ");
 						a = sc.nextInt();
-						isPrime(a);
+						System.out.println(isPrime(a)? "Prime" : "Not Prime");
 						break;
 				case 2: System.out.println("Enter the number: ");
 						a = sc.nextInt();
-						factorial(a);
+						if(a<0) {
+							System.out.println("Invalid entry");
+						}
+						else {
+							System.out.println("Factorial is: " +factorialProgram(a));
+						}
 						break;
 				case 3: System.out.println("Bye");
 						break;
@@ -35,14 +40,17 @@ public class Methods {
 		 	}while(choice!=3);
 		 System.out.println("Enter the number to reverse: ");
 		 originalNumber = sc.nextInt();
-		 num = originalNumber;
-		 System.out.println(reverse(num));
-		 palindrome(originalNumber);
+		 System.out.println(reverse(originalNumber));
+		 System.out.println(isPalindrome(originalNumber) ? "Palindrome" :"Not Palindrome");
 		 System.out.println("Enter the quantity: ");
 		 quantity = sc.nextInt();
 		 System.out.println("Enter the price: ");
 		 price = sc.nextDouble();
 		 System.out.println("The final price is: " +(calculateFinalPrice(price, quantity)));
+		 int x = 6, y=7;
+		 swap(x,y);
+		 System.out.println("In main: " + x + " " + y);
+		 launchBrowser("Chrome");
 	 }
 	 
 	//Write greet(String name) that prints a greeting.Call it with two different names.
@@ -66,59 +74,46 @@ public class Methods {
 	 
 	 //Write isEven(int) and max(int, int, int). Use them from main.
 	 
-	 static void isEven(int num) {
-		 if(num%2 == 0) {
-			 System.out.println("Even");
-		 }
-		 else {
-			 System.out.println("Odd");
-		 }
+	 static boolean isEven(int num) {
+		 return num%2 == 0;
 	 }
 	 
-	 static void max(int a, int b, int c) {
-		 if(a>b && a>c) {
-			 System.out.println(a + " is largest");
+	 static int max(int a, int b, int c) {
+		 if(a>=b && a>=c) {
+			 return a;
 		 }
-		 else if(b>a && b>c) {
-			 System.out.println(b +" is largest");
+		 else if(b>=a && b>=c) {
+			 return b;
 		 }
 		 else {
-			 System.out.println(c +" is largest");
+			 return c;
 		 }
 	 }
 	 
 	 //Refactor your menu program: write isPrime(int) and factorial(int) as methods, 
 	 //and make each switch case a short call. Re-run your 9-step test table.
 	 
-	 static void isPrime(int a) {
-		 boolean flag = true;
+	 static boolean isPrime(int a) {
+		 
 		 if(a<=1) {
-			 flag = false;
+			 return false;
 		 }
-		 else {
-			 for(int i=2;i<=Math.sqrt(a);i++) {
-				 if(a%i==0) {
-					 flag=false;
-					 break;
-				 }
-			 }
+		 for(int i=2;i<=Math.sqrt(a);i++) {
+			if(a%i==0) {
+					return false;
+			}
 		 }
-		 System.out.println(flag? "Prime" : "Not Prime");
+		 return true;
 	 }
 	 
-	 static void factorial(int a) {
+	 static long factorialProgram(int a) {
 		 long factorial = 1;
-		 if(a<=0) {
-			 System.out.println("Invalid entry");
+		 for(int i=1;i<=a;i++) {
+			factorial*=i;
 		 }
-		 else {
-			 for(int i=1;i<=a;i++) {
-				 factorial*=i;
-			 }
-			 System.out.println("Factorial is: " +factorial);
-		 }
+		 return factorial;
+	}
 		 
-	 }
 	 
 	 //Write reverse(int) that returns the reversed number, 
 	 //then isPalindrome(int) that calls reverse.
@@ -134,15 +129,12 @@ public class Methods {
 		 return reverseNumber;
 	 }
 	 
-	 static void palindrome(int originalNumber) {
-		 if(reverse(originalNumber)==originalNumber) {
-			 System.out.println("Palindrome");
-		 }
-		 else {
-			 System.out.println("Not palindrome");
-		 }
+	static boolean isPalindrome(int originalNumber) {
+		 return reverse(originalNumber)==originalNumber;
 	 }
 	 
+	 //Write calculateFinalPrice(double price, int quantity) 
+	 //that returns the total after a 10% discount when the total is above 1000.
 	 static double calculateFinalPrice(double price, int quantity) {
 		 double total = price * quantity;
 		 if(total>1000) {
@@ -154,4 +146,24 @@ public class Methods {
 		 }
 		 
 	 }
+	 
+	 //Write a swap(int a, int b) method that swaps the values inside, 
+	 //print them inside and after the call in main
+	 static void swap(int a, int b) {
+		 System.out.println("Before swapping: "+a+" "+b);
+		 a = a+b;
+		 b = a-b;
+		 a = a-b;
+		 System.out.println("After swapping: "+a+" "+b); 
+	 }
+	 
+	 static void launchBrowser(String browser) {
+		    switch (browser.toLowerCase()) {
+		        case "chrome" -> System.out.println("Launching Chrome");
+		        case "firefox" -> System.out.println("Launching Firefox");
+		        default -> System.out.println("Unsupported browser");
+		    }
+		}
+	 
+	 
 }
